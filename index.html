@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>小一學習樂園 🎮</title>
+    <title>小一學習樂園 - 一年級互動學習遊戲</title>
     <style>
         * {
             margin: 0;
@@ -54,6 +54,36 @@
             margin: 0 5px;
         }
 
+        /* 學期選擇 */
+        .semester-select {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .semester-btn {
+            background: white;
+            color: #667eea;
+            border: 3px solid #667eea;
+            padding: 20px 50px;
+            border-radius: 30px;
+            font-size: 1.8rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 0 15px;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .semester-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        .semester-btn.active {
+            background: #667eea;
+            color: white;
+        }
+
         .subject-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -76,21 +106,11 @@
             box-shadow: 0 15px 40px rgba(0,0,0,0.3);
         }
 
-        .subject-card.zhuyin {
-            border-top: 6px solid #ff6b6b;
-        }
-
-        .subject-card.chinese {
-            border-top: 6px solid #4ecdc4;
-        }
-
-        .subject-card.english {
-            border-top: 6px solid #95e1d3;
-        }
-
-        .subject-card.math {
-            border-top: 6px solid #f38181;
-        }
+        .subject-card.zhuyin { border-top: 6px solid #ff6b6b; }
+        .subject-card.chinese { border-top: 6px solid #4ecdc4; }
+        .subject-card.english { border-top: 6px solid #95e1d3; }
+        .subject-card.math { border-top: 6px solid #f38181; }
+        .subject-card.life { border-top: 6px solid #ffa502; }
 
         .subject-icon {
             font-size: 4rem;
@@ -107,6 +127,16 @@
         .subject-desc {
             color: #666;
             font-size: 1rem;
+            line-height: 1.5;
+        }
+
+        .ruby {
+            ruby-position: over;
+        }
+
+        .ruby rt {
+            font-size: 0.6em;
+            color: #666;
         }
 
         .game-container {
@@ -159,7 +189,7 @@
         }
 
         .question {
-            font-size: 2.5rem;
+            font-size: 2.2rem;
             font-weight: bold;
             color: #333;
             margin-bottom: 40px;
@@ -167,6 +197,13 @@
             background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
             border-radius: 15px;
             box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            line-height: 1.8;
+        }
+
+        .question-image {
+            max-width: 300px;
+            margin: 20px auto;
+            display: block;
         }
 
         .options {
@@ -187,6 +224,7 @@
             transition: all 0.3s;
             font-weight: bold;
             box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            line-height: 1.6;
         }
 
         .option-btn:hover {
@@ -206,10 +244,11 @@
 
         .feedback {
             text-align: center;
-            font-size: 2rem;
+            font-size: 1.8rem;
             font-weight: bold;
             margin-top: 20px;
             min-height: 40px;
+            line-height: 1.5;
         }
 
         .feedback.correct {
@@ -241,12 +280,8 @@
         }
 
         @keyframes fadeIn {
-            from {
-                opacity: 0;
-            }
-            to {
-                opacity: 1;
-            }
+            from { opacity: 0; }
+            to { opacity: 1; }
         }
 
         @keyframes bounce {
@@ -294,6 +329,7 @@
             font-size: 1.5rem;
             color: #666;
             margin-bottom: 30px;
+            line-height: 1.6;
         }
 
         .continue-btn {
@@ -337,17 +373,23 @@
                 padding: 10px 20px;
             }
 
+            .semester-btn {
+                font-size: 1.4rem;
+                padding: 15px 30px;
+                margin: 10px 5px;
+            }
+
             .subject-grid {
                 grid-template-columns: 1fr;
             }
 
             .question {
-                font-size: 1.8rem;
+                font-size: 1.6rem;
                 padding: 20px;
             }
 
             .option-btn {
-                font-size: 1.5rem;
+                font-size: 1.4rem;
                 padding: 20px 15px;
             }
 
@@ -373,6 +415,14 @@
                 font-size: 1.5rem;
             }
 
+            .semester-btn {
+                font-size: 1.2rem;
+                padding: 12px 20px;
+                display: block;
+                margin: 10px auto;
+                width: 90%;
+            }
+
             .subject-card {
                 padding: 20px;
             }
@@ -390,60 +440,109 @@
             }
 
             .question {
-                font-size: 1.5rem;
+                font-size: 1.4rem;
             }
 
             .option-btn {
-                font-size: 1.3rem;
+                font-size: 1.2rem;
             }
+
+            .feedback {
+                font-size: 1.4rem;
+            }
+        }
+
+        .clock-display {
+            width: 200px;
+            height: 200px;
+            border: 5px solid #333;
+            border-radius: 50%;
+            position: relative;
+            margin: 20px auto;
+            background: white;
+        }
+
+        .clock-center {
+            width: 10px;
+            height: 10px;
+            background: #333;
+            border-radius: 50%;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .hour-hand {
+            width: 4px;
+            height: 50px;
+            background: #333;
+            position: absolute;
+            bottom: 50%;
+            left: 50%;
+            transform-origin: bottom center;
+            transform: translateX(-50%);
+        }
+
+        .minute-hand {
+            width: 3px;
+            height: 70px;
+            background: #666;
+            position: absolute;
+            bottom: 50%;
+            left: 50%;
+            transform-origin: bottom center;
+            transform: translateX(-50%);
+        }
+
+        .clock-number {
+            position: absolute;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .coin-display {
+            font-size: 4rem;
+            margin: 20px;
         }
     </style>
 </head>
 <body>
     <div class="container">
         <div class="header">
-            <h1>🎈 小一學習樂園 🎈</h1>
+            <h1>🎈 <ruby>小<rt>ㄒㄧㄠˇ</rt></ruby><ruby>一<rt>ㄧ</rt></ruby><ruby>學<rt>ㄒㄩㄝˊ</rt></ruby><ruby>習<rt>ㄒㄧˊ</rt></ruby><ruby>樂<rt>ㄌㄜˋ</rt></ruby><ruby>園<rt>ㄩㄢˊ</rt></ruby> 🎈</h1>
             <div class="score-board">
                 <span class="star">⭐</span>
-                <span id="totalScore">0</span> 分
+                <span id="totalScore">0</span> <ruby>分<rt>ㄈㄣ</rt></ruby>
                 <span class="star">⭐</span>
             </div>
         </div>
 
+        <!-- 學期選擇 -->
+        <div class="semester-select">
+            <button class="semester-btn active" onclick="selectSemester(1)" id="sem1Btn">
+                📚 <ruby>一<rt>ㄧ</rt></ruby><ruby>年<rt>ㄋㄧㄢˊ</rt></ruby><ruby>級<rt>ㄐㄧˊ</rt></ruby><ruby>上<rt>ㄕㄤˋ</rt></ruby><ruby>學<rt>ㄒㄩㄝˊ</rt></ruby><ruby>期<rt>ㄑㄧˊ</rt></ruby>
+            </button>
+            <button class="semester-btn" onclick="selectSemester(2)" id="sem2Btn">
+                📘 <ruby>一<rt>ㄧ</rt></ruby><ruby>年<rt>ㄋㄧㄢˊ</rt></ruby><ruby>級<rt>ㄐㄧˊ</rt></ruby><ruby>下<rt>ㄒㄧㄚˋ</rt></ruby><ruby>學<rt>ㄒㄩㄝˊ</rt></ruby><ruby>期<rt>ㄑㄧˊ</rt></ruby>
+            </button>
+        </div>
+
         <div id="subjectMenu" class="subject-grid">
-            <div class="subject-card zhuyin" onclick="startGame('zhuyin')">
-                <div class="subject-icon">📖</div>
-                <div class="subject-title">注音符號</div>
-                <div class="subject-desc">學習ㄅㄆㄇㄈ</div>
-            </div>
-
-            <div class="subject-card chinese" onclick="startGame('chinese')">
-                <div class="subject-icon">🈯</div>
-                <div class="subject-title">認識國字</div>
-                <div class="subject-desc">學習簡單國字</div>
-            </div>
-
-            <div class="subject-card english" onclick="startGame('english')">
-                <div class="subject-icon">🔤</div>
-                <div class="subject-title">英文字母</div>
-                <div class="subject-desc">學習ABC</div>
-            </div>
-
-            <div class="subject-card math" onclick="startGame('math')">
-                <div class="subject-icon">🔢</div>
-                <div class="subject-title">數學運算</div>
-                <div class="subject-desc">加減法練習</div>
-            </div>
+            <!-- 科目卡片將由 JavaScript 動態生成 -->
         </div>
 
         <div id="gameContainer" class="game-container">
             <div class="game-header">
                 <div class="game-title" id="gameTitle"></div>
-                <button class="back-btn" onclick="backToMenu()">返回選單</button>
+                <button class="back-btn" onclick="backToMenu()">
+                    <ruby>返<rt>ㄈㄢˇ</rt></ruby><ruby>回<rt>ㄏㄨㄟˊ</rt></ruby><ruby>選<rt>ㄒㄩㄢˇ</rt></ruby><ruby>單<rt>ㄉㄢ</rt></ruby>
+                </button>
             </div>
             <div class="progress" id="progress"></div>
             <div class="question-container">
                 <div class="question" id="question"></div>
+                <div id="questionExtra"></div>
                 <div class="options" id="options"></div>
                 <div class="feedback" id="feedback"></div>
             </div>
@@ -452,13 +551,16 @@
 
     <div class="overlay" id="overlay"></div>
     <div class="celebration" id="celebration">
-        <h2>🎉 恭喜你！🎉</h2>
+        <h2>🎉 <ruby>恭<rt>ㄍㄨㄥ</rt></ruby><ruby>喜<rt>ㄒㄧˇ</rt></ruby><ruby>你<rt>ㄋㄧˇ</rt></ruby>！🎉</h2>
         <p id="celebrationText"></p>
-        <button class="continue-btn" onclick="continuePlaying()">繼續玩</button>
+        <button class="continue-btn" onclick="continuePlaying()">
+            <ruby>繼<rt>ㄐㄧˋ</rt></ruby><ruby>續<rt>ㄒㄩˋ</rt></ruby><ruby>玩<rt>ㄨㄢˊ</rt></ruby>
+        </button>
     </div>
 
     <script>
         // 遊戲狀態
+        let currentSemester = 1;
         let currentSubject = '';
         let currentQuestions = [];
         let currentQuestionIndex = 0;
@@ -468,194 +570,165 @@
         // 更新總分
         document.getElementById('totalScore').textContent = totalScore;
 
-        // 題庫
-        const questionBank = {
+        // 題庫 - 一年級上學期
+        const semester1Questions = {
             zhuyin: [
-                {
-                    question: '「ㄅ」的發音是？',
-                    options: ['ㄆㄛ', 'ㄅㄛ', 'ㄇㄛ', 'ㄈㄛ'],
-                    correct: 1
-                },
-                {
-                    question: '「媽媽」的注音是？',
-                    options: ['ㄇㄚ ㄇㄚ', 'ㄅㄚ ㄅㄚ', 'ㄆㄚ ㄆㄚ', 'ㄉㄚ ㄉㄚ'],
-                    correct: 0
-                },
-                {
-                    question: '「ㄉ」的發音是？',
-                    options: ['ㄊㄜ', 'ㄋㄜ', 'ㄌㄜ', 'ㄉㄜ'],
-                    correct: 3
-                },
-                {
-                    question: '「爸爸」的注音是？',
-                    options: ['ㄇㄚ ㄇㄚ', 'ㄅㄚ ㄅㄚ', 'ㄉㄚ ㄉㄚ', 'ㄊㄚ ㄊㄚ'],
-                    correct: 1
-                },
-                {
-                    question: '「一」的注音是？',
-                    options: ['ㄧ', 'ㄨ', 'ㄩ', 'ㄦ'],
-                    correct: 0
-                },
-                {
-                    question: '「水」的注音是？',
-                    options: ['ㄕㄨㄟˇ', 'ㄕㄨㄟˊ', 'ㄕㄨㄟˋ', 'ㄕㄨㄟ'],
-                    correct: 0
-                },
-                {
-                    question: '「天」的注音是？',
-                    options: ['ㄊㄧㄢ', 'ㄉㄧㄢ', 'ㄊㄧㄢˊ', 'ㄉㄧㄢˊ'],
-                    correct: 0
-                },
-                {
-                    question: '「上」的注音是？',
-                    options: ['ㄕㄤ', 'ㄕㄤˋ', 'ㄕㄤˇ', 'ㄕㄤˊ'],
-                    correct: 1
-                }
+                { question: 'ㄅ <ruby>的<rt>˙ㄉㄜ</rt></ruby><ruby>發<rt>ㄈㄚ</rt></ruby><ruby>音<rt>ㄧㄣ</rt></ruby><ruby>是<rt>ㄕˋ</rt></ruby>？', options: ['ㄆㄛ', 'ㄅㄛ', 'ㄇㄛ', 'ㄈㄛ'], correct: 1 },
+                { question: 'ㄇㄚ <ruby>媽<rt>ㄇㄚ</rt></ruby> <ruby>的<rt>˙ㄉㄜ</rt></ruby><ruby>注<rt>ㄓㄨˋ</rt></ruby><ruby>音<rt>ㄧㄣ</rt></ruby><ruby>是<rt>ㄕˋ</rt></ruby>？', options: ['ㄇㄚ ㄇㄚ', 'ㄅㄚ ㄅㄚ', 'ㄆㄚ ㄆㄚ', 'ㄉㄚ ㄉㄚ'], correct: 0 },
+                { question: 'ㄅㄚ <ruby>爸<rt>ㄅㄚˋ</rt></ruby> <ruby>的<rt>˙ㄉㄜ</rt></ruby><ruby>注<rt>ㄓㄨˋ</rt></ruby><ruby>音<rt>ㄧㄣ</rt></ruby><ruby>是<rt>ㄕˋ</rt></ruby>？', options: ['ㄇㄚ ㄇㄚ', 'ㄅㄚ ㄅㄚ', 'ㄉㄚ ㄉㄚ', 'ㄊㄚ ㄊㄚ'], correct: 1 },
+                { question: 'ㄉ <ruby>的<rt>˙ㄉㄜ</rt></ruby><ruby>發<rt>ㄈㄚ</rt></ruby><ruby>音<rt>ㄧㄣ</rt></ruby><ruby>是<rt>ㄕˋ</rt></ruby>？', options: ['ㄊㄜ', 'ㄋㄜ', 'ㄌㄜ', 'ㄉㄜ'], correct: 3 },
+                { question: 'ㄕㄨㄟˇ <ruby>水<rt>ㄕㄨㄟˇ</rt></ruby> <ruby>的<rt>˙ㄉㄜ</rt></ruby><ruby>聲<rt>ㄕㄥ</rt></ruby><ruby>調<rt>ㄉㄧㄠˋ</rt></ruby><ruby>是<rt>ㄕˋ</rt></ruby>？', options: ['一聲', '二聲', '三聲', '四聲'], correct: 2 },
+                { question: 'ㄊㄧㄢ <ruby>天<rt>ㄊㄧㄢ</rt></ruby> <ruby>的<rt>˙ㄉㄜ</rt></ruby><ruby>注<rt>ㄓㄨˋ</rt></ruby><ruby>音<rt>ㄧㄣ</rt></ruby><ruby>是<rt>ㄕˋ</rt></ruby>？', options: ['ㄊㄧㄢ', 'ㄉㄧㄢ', 'ㄊㄧㄢˊ', 'ㄉㄧㄢˊ'], correct: 0 },
+                { question: '<ruby>我<rt>ㄨㄛˇ</rt></ruby> <ruby>的<rt>˙ㄉㄜ</rt></ruby><ruby>注<rt>ㄓㄨˋ</rt></ruby><ruby>音<rt>ㄧㄣ</rt></ruby><ruby>是<rt>ㄕˋ</rt></ruby>？', options: ['ㄨㄛ', 'ㄨㄛˇ', 'ㄨㄛˊ', 'ㄨㄛˋ'], correct: 1 },
+                { question: '<ruby>你<rt>ㄋㄧˇ</rt></ruby> <ruby>的<rt>˙ㄉㄜ</rt></ruby><ruby>注<rt>ㄓㄨˋ</rt></ruby><ruby>音<rt>ㄧㄣ</rt></ruby><ruby>是<rt>ㄕˋ</rt></ruby>？', options: ['ㄋㄧ', 'ㄋㄧˇ', 'ㄋㄧˊ', 'ㄋㄧˋ'], correct: 1 }
             ],
             chinese: [
-                {
-                    question: '這是什麼字？「一」',
-                    options: ['二', '三', '一', '十'],
-                    correct: 2
-                },
-                {
-                    question: '「大」的相反詞是？',
-                    options: ['小', '多', '高', '長'],
-                    correct: 0
-                },
-                {
-                    question: '「日」這個字的意思是？',
-                    options: ['月亮', '星星', '太陽', '雲'],
-                    correct: 2
-                },
-                {
-                    question: '「山」有幾畫？',
-                    options: ['2畫', '3畫', '4畫', '5畫'],
-                    correct: 1
-                },
-                {
-                    question: '「木」的部首是？',
-                    options: ['水部', '木部', '火部', '土部'],
-                    correct: 1
-                },
-                {
-                    question: '「口」可以組成哪個字？',
-                    options: ['日', '田', '吃', '目'],
-                    correct: 2
-                },
-                {
-                    question: '「人」有幾畫？',
-                    options: ['1畫', '2畫', '3畫', '4畫'],
-                    correct: 1
-                },
-                {
-                    question: '「上」的相反詞是？',
-                    options: ['下', '左', '右', '中'],
-                    correct: 0
-                }
+                { question: '<ruby>這<rt>ㄓㄜˋ</rt></ruby><ruby>是<rt>ㄕˋ</rt></ruby><ruby>什<rt>ㄕㄣˊ</rt></ruby><ruby>麼<rt>˙ㄇㄜ</rt></ruby><ruby>字<rt>ㄗˋ</rt></ruby>？ 「一」', options: ['<ruby>二<rt>ㄦˋ</rt></ruby>', '<ruby>三<rt>ㄙㄢ</rt></ruby>', '<ruby>一<rt>ㄧ</rt></ruby>', '<ruby>十<rt>ㄕˊ</rt></ruby>'], correct: 2 },
+                { question: '「<ruby>大<rt>ㄉㄚˋ</rt></ruby>」<ruby>的<rt>˙ㄉㄜ</rt></ruby><ruby>相<rt>ㄒㄧㄤ</rt></ruby><ruby>反<rt>ㄈㄢˇ</rt></ruby><ruby>詞<rt>ㄘˊ</rt></ruby><ruby>是<rt>ㄕˋ</rt></ruby>？', options: ['<ruby>小<rt>ㄒㄧㄠˇ</rt></ruby>', '<ruby>多<rt>ㄉㄨㄛ</rt></ruby>', '<ruby>高<rt>ㄍㄠ</rt></ruby>', '<ruby>長<rt>ㄔㄤˊ</rt></ruby>'], correct: 0 },
+                { question: '「<ruby>日<rt>ㄖˋ</rt></ruby>」<ruby>這<rt>ㄓㄜˋ</rt></ruby><ruby>個<rt>˙ㄍㄜ</rt></ruby><ruby>字<rt>ㄗˋ</rt></ruby><ruby>的<rt>˙ㄉㄜ</rt></ruby><ruby>意<rt>ㄧˋ</rt></ruby><ruby>思<rt>ㄙ</rt></ruby><ruby>是<rt>ㄕˋ</rt></ruby>？', options: ['<ruby>月<rt>ㄩㄝˋ</rt></ruby><ruby>亮<rt>ㄌㄧㄤˋ</rt></ruby>', '<ruby>星<rt>ㄒㄧㄥ</rt></ruby><ruby>星<rt>ㄒㄧㄥ</rt></ruby>', '<ruby>太<rt>ㄊㄞˋ</rt></ruby><ruby>陽<rt>ㄧㄤˊ</rt></ruby>', '<ruby>雲<rt>ㄩㄣˊ</rt></ruby>'], correct: 2 },
+                { question: '「<ruby>山<rt>ㄕㄢ</rt></ruby>」<ruby>有<rt>ㄧㄡˇ</rt></ruby><ruby>幾<rt>ㄐㄧˇ</rt></ruby><ruby>畫<rt>ㄏㄨㄚˋ</rt></ruby>？', options: ['2<ruby>畫<rt>ㄏㄨㄚˋ</rt></ruby>', '3<ruby>畫<rt>ㄏㄨㄚˋ</rt></ruby>', '4<ruby>畫<rt>ㄏㄨㄚˋ</rt></ruby>', '5<ruby>畫<rt>ㄏㄨㄚˋ</rt></ruby>'], correct: 1 },
+                { question: '「<ruby>人<rt>ㄖㄣˊ</rt></ruby>」<ruby>有<rt>ㄧㄡˇ</rt></ruby><ruby>幾<rt>ㄐㄧˇ</rt></ruby><ruby>畫<rt>ㄏㄨㄚˋ</rt></ruby>？', options: ['1<ruby>畫<rt>ㄏㄨㄚˋ</rt></ruby>', '2<ruby>畫<rt>ㄏㄨㄚˋ</rt></ruby>', '3<ruby>畫<rt>ㄏㄨㄚˋ</rt></ruby>', '4<ruby>畫<rt>ㄏㄨㄚˋ</rt></ruby>'], correct: 1 },
+                { question: '「<ruby>上<rt>ㄕㄤˋ</rt></ruby>」<ruby>的<rt>˙ㄉㄜ</rt></ruby><ruby>相<rt>ㄒㄧㄤ</rt></ruby><ruby>反<rt>ㄈㄢˇ</rt></ruby><ruby>詞<rt>ㄘˊ</rt></ruby><ruby>是<rt>ㄕˋ</rt></ruby>？', options: ['<ruby>下<rt>ㄒㄧㄚˋ</rt></ruby>', '<ruby>左<rt>ㄗㄨㄛˇ</rt></ruby>', '<ruby>右<rt>ㄧㄡˋ</rt></ruby>', '<ruby>中<rt>ㄓㄨㄥ</rt></ruby>'], correct: 0 },
+                { question: '「<ruby>木<rt>ㄇㄨˋ</rt></ruby>」<ruby>的<rt>˙ㄉㄜ</rt></ruby><ruby>部<rt>ㄅㄨˋ</rt></ruby><ruby>首<rt>ㄕㄡˇ</rt></ruby><ruby>是<rt>ㄕˋ</rt></ruby>？', options: ['<ruby>水<rt>ㄕㄨㄟˇ</rt></ruby><ruby>部<rt>ㄅㄨˋ</rt></ruby>', '<ruby>木<rt>ㄇㄨˋ</rt></ruby><ruby>部<rt>ㄅㄨˋ</rt></ruby>', '<ruby>火<rt>ㄏㄨㄛˇ</rt></ruby><ruby>部<rt>ㄅㄨˋ</rt></ruby>', '<ruby>土<rt>ㄊㄨˇ</rt></ruby><ruby>部<rt>ㄅㄨˋ</rt></ruby>'], correct: 1 },
+                { question: '「<ruby>口<rt>ㄎㄡˇ</rt></ruby>」<ruby>可<rt>ㄎㄜˇ</rt></ruby><ruby>以<rt>ㄧˇ</rt></ruby><ruby>組<rt>ㄗㄨˇ</rt></ruby><ruby>成<rt>ㄔㄥˊ</rt></ruby><ruby>哪<rt>ㄋㄚˇ</rt></ruby><ruby>個<rt>˙ㄍㄜ</rt></ruby><ruby>字<rt>ㄗˋ</rt></ruby>？', options: ['<ruby>日<rt>ㄖˋ</rt></ruby>', '<ruby>田<rt>ㄊㄧㄢˊ</rt></ruby>', '<ruby>吃<rt>ㄔ</rt></ruby>', '<ruby>目<rt>ㄇㄨˋ</rt></ruby>'], correct: 2 }
             ],
             english: [
-                {
-                    question: 'What letter comes after A?',
-                    options: ['C', 'B', 'D', 'E'],
-                    correct: 1
-                },
-                {
-                    question: 'Apple starts with which letter?',
-                    options: ['B', 'A', 'C', 'D'],
-                    correct: 1
-                },
-                {
-                    question: 'How many letters in "cat"?',
-                    options: ['2', '3', '4', '5'],
-                    correct: 1
-                },
-                {
-                    question: 'Which is a vowel?',
-                    options: ['B', 'C', 'E', 'D'],
-                    correct: 2
-                },
-                {
-                    question: 'Dog 的中文是？',
-                    options: ['貓', '狗', '鳥', '魚'],
-                    correct: 1
-                },
-                {
-                    question: 'What letter comes before Z?',
-                    options: ['X', 'W', 'Y', 'V'],
-                    correct: 2
-                },
-                {
-                    question: '"Book" 的中文是？',
-                    options: ['書', '筆', '桌子', '椅子'],
-                    correct: 0
-                },
-                {
-                    question: 'How do you spell "我"?',
-                    options: ['Me', 'You', 'I', 'We'],
-                    correct: 2
-                }
+                { question: 'A <ruby>後<rt>ㄏㄡˋ</rt></ruby><ruby>面<rt>ㄇㄧㄢˋ</rt></ruby><ruby>是<rt>ㄕˋ</rt></ruby><ruby>哪<rt>ㄋㄚˇ</rt></ruby><ruby>個<rt>˙ㄍㄜ</rt></ruby><ruby>字<rt>ㄗˋ</rt></ruby><ruby>母<rt>ㄇㄨˇ</rt></ruby>？', options: ['C', 'B', 'D', 'E'], correct: 1 },
+                { question: 'Apple (<ruby>蘋<rt>ㄆㄧㄥˊ</rt></ruby><ruby>果<rt>ㄍㄨㄛˇ</rt></ruby>) <ruby>的<rt>˙ㄉㄜ</rt></ruby><ruby>第<rt>ㄉㄧˋ</rt></ruby><ruby>一<rt>ㄧ</rt></ruby><ruby>個<rt>˙ㄍㄜ</rt></ruby><ruby>字<rt>ㄗˋ</rt></ruby><ruby>母<rt>ㄇㄨˇ</rt></ruby><ruby>是<rt>ㄕˋ</rt></ruby>？', options: ['B', 'A', 'C', 'D'], correct: 1 },
+                { question: 'Cat (<ruby>貓<rt>ㄇㄠ</rt></ruby>) <ruby>有<rt>ㄧㄡˇ</rt></ruby><ruby>幾<rt>ㄐㄧˇ</rt></ruby><ruby>個<rt>˙ㄍㄜ</rt></ruby><ruby>字<rt>ㄗˋ</rt></ruby><ruby>母<rt>ㄇㄨˇ</rt></ruby>？', options: ['2', '3', '4', '5'], correct: 1 },
+                { question: '<ruby>下<rt>ㄒㄧㄚˋ</rt></ruby><ruby>面<rt>ㄇㄧㄢˋ</rt></ruby><ruby>哪<rt>ㄋㄚˇ</rt></ruby><ruby>個<rt>˙ㄍㄜ</rt></ruby><ruby>是<rt>ㄕˋ</rt></ruby><ruby>母<rt>ㄇㄨˇ</rt></ruby><ruby>音<rt>ㄧㄣ</rt></ruby>？', options: ['B', 'C', 'E', 'D'], correct: 2 },
+                { question: 'Dog <ruby>的<rt>˙ㄉㄜ</rt></ruby><ruby>中<rt>ㄓㄨㄥ</rt></ruby><ruby>文<rt>ㄨㄣˊ</rt></ruby><ruby>是<rt>ㄕˋ</rt></ruby>？', options: ['<ruby>貓<rt>ㄇㄠ</rt></ruby>', '<ruby>狗<rt>ㄍㄡˇ</rt></ruby>', '<ruby>鳥<rt>ㄋㄧㄠˇ</rt></ruby>', '<ruby>魚<rt>ㄩˊ</rt></ruby>'], correct: 1 },
+                { question: 'F <ruby>後<rt>ㄏㄡˋ</rt></ruby><ruby>面<rt>ㄇㄧㄢˋ</rt></ruby><ruby>是<rt>ㄕˋ</rt></ruby><ruby>哪<rt>ㄋㄚˇ</rt></ruby><ruby>個<rt>˙ㄍㄜ</rt></ruby><ruby>字<rt>ㄗˋ</rt></ruby><ruby>母<rt>ㄇㄨˇ</rt></ruby>？', options: ['E', 'G', 'H', 'I'], correct: 1 },
+                { question: 'H <ruby>前<rt>ㄑㄧㄢˊ</rt></ruby><ruby>面<rt>ㄇㄧㄢˋ</rt></ruby><ruby>是<rt>ㄕˋ</rt></ruby><ruby>哪<rt>ㄋㄚˇ</rt></ruby><ruby>個<rt>˙ㄍㄜ</rt></ruby><ruby>字<rt>ㄗˋ</rt></ruby><ruby>母<rt>ㄇㄨˇ</rt></ruby>？', options: ['F', 'G', 'I', 'J'], correct: 1 },
+                { question: 'Ball (<ruby>球<rt>ㄑㄧㄡˊ</rt></ruby>) <ruby>的<rt>˙ㄉㄜ</rt></ruby><ruby>第<rt>ㄉㄧˋ</rt></ruby><ruby>一<rt>ㄧ</rt></ruby><ruby>個<rt>˙ㄍㄜ</rt></ruby><ruby>字<rt>ㄗˋ</rt></ruby><ruby>母<rt>ㄇㄨˇ</rt></ruby><ruby>是<rt>ㄕˋ</rt></ruby>？', options: ['A', 'B', 'C', 'D'], correct: 1 }
             ],
             math: [
-                {
-                    question: '1 + 1 = ?',
-                    options: ['1', '2', '3', '4'],
-                    correct: 1
-                },
-                {
-                    question: '3 + 2 = ?',
-                    options: ['4', '5', '6', '7'],
-                    correct: 1
-                },
-                {
-                    question: '5 - 2 = ?',
-                    options: ['2', '3', '4', '5'],
-                    correct: 1
-                },
-                {
-                    question: '4 + 4 = ?',
-                    options: ['6', '7', '8', '9'],
-                    correct: 2
-                },
-                {
-                    question: '10 - 3 = ?',
-                    options: ['6', '7', '8', '9'],
-                    correct: 1
-                },
-                {
-                    question: '2 + 2 + 2 = ?',
-                    options: ['4', '5', '6', '7'],
-                    correct: 2
-                },
-                {
-                    question: '8 - 5 = ?',
-                    options: ['2', '3', '4', '5'],
-                    correct: 1
-                },
-                {
-                    question: '6 + 3 = ?',
-                    options: ['7', '8', '9', '10'],
-                    correct: 2
-                }
+                { question: '1 + 1 = ?', options: ['1', '2', '3', '4'], correct: 1 },
+                { question: '3 + 2 = ?', options: ['4', '5', '6', '7'], correct: 1 },
+                { question: '5 - 2 = ?', options: ['2', '3', '4', '5'], correct: 1 },
+                { question: '4 + 3 = ?', options: ['6', '7', '8', '9'], correct: 1 },
+                { question: '6 - 4 = ?', options: ['1', '2', '3', '4'], correct: 1 },
+                { question: '2 + 5 = ?', options: ['5', '6', '7', '8'], correct: 2 },
+                { question: '8 - 3 = ?', options: ['4', '5', '6', '7'], correct: 1 },
+                { question: '7 + 2 = ?', options: ['7', '8', '9', '10'], correct: 2 },
+                { question: '10 - 5 = ?', options: ['3', '4', '5', '6'], correct: 2 },
+                { question: '4 + 4 = ?', options: ['6', '7', '8', '9'], correct: 2 }
+            ],
+            shapes: [
+                { question: '<ruby>這<rt>ㄓㄜˋ</rt></ruby><ruby>是<rt>ㄕˋ</rt></ruby><ruby>什<rt>ㄕㄣˊ</rt></ruby><ruby>麼<rt>˙ㄇㄜ</rt></ruby><ruby>形<rt>ㄒㄧㄥˊ</rt></ruby><ruby>狀<rt>ㄓㄨㄤˋ</rt></ruby>？ ⭕', options: ['<ruby>三<rt>ㄙㄢ</rt></ruby><ruby>角<rt>ㄐㄧㄠˇ</rt></ruby><ruby>形<rt>ㄒㄧㄥˊ</rt></ruby>', '<ruby>圓<rt>ㄩㄢˊ</rt></ruby><ruby>形<rt>ㄒㄧㄥˊ</rt></ruby>', '<ruby>正<rt>ㄓㄥˋ</rt></ruby><ruby>方<rt>ㄈㄤ</rt></ruby><ruby>形<rt>ㄒㄧㄥˊ</rt></ruby>', '<ruby>長<rt>ㄔㄤˊ</rt></ruby><ruby>方<rt>ㄈㄤ</rt></ruby><ruby>形<rt>ㄒㄧㄥˊ</rt></ruby>'], correct: 1 },
+                { question: '<ruby>這<rt>ㄓㄜˋ</rt></ruby><ruby>是<rt>ㄕˋ</rt></ruby><ruby>什<rt>ㄕㄣˊ</rt></ruby><ruby>麼<rt>˙ㄇㄜ</rt></ruby><ruby>形<rt>ㄒㄧㄥˊ</rt></ruby><ruby>狀<rt>ㄓㄨㄤˋ</rt></ruby>？ ▲', options: ['<ruby>三<rt>ㄙㄢ</rt></ruby><ruby>角<rt>ㄐㄧㄠˇ</rt></ruby><ruby>形<rt>ㄒㄧㄥˊ</rt></ruby>', '<ruby>圓<rt>ㄩㄢˊ</rt></ruby><ruby>形<rt>ㄒㄧㄥˊ</rt></ruby>', '<ruby>正<rt>ㄓㄥˋ</rt></ruby><ruby>方<rt>ㄈㄤ</rt></ruby><ruby>形<rt>ㄒㄧㄥˊ</rt></ruby>', '<ruby>長<rt>ㄔㄤˊ</rt></ruby><ruby>方<rt>ㄈㄤ</rt></ruby><ruby>形<rt>ㄒㄧㄥˊ</rt></ruby>'], correct: 0 },
+                { question: '<ruby>這<rt>ㄓㄜˋ</rt></ruby><ruby>是<rt>ㄕˋ</rt></ruby><ruby>什<rt>ㄕㄣˊ</rt></ruby><ruby>麼<rt>˙ㄇㄜ</rt></ruby><ruby>形<rt>ㄒㄧㄥˊ</rt></ruby><ruby>狀<rt>ㄓㄨㄤˋ</rt></ruby>？ ◼️', options: ['<ruby>三<rt>ㄙㄢ</rt></ruby><ruby>角<rt>ㄐㄧㄠˇ</rt></ruby><ruby>形<rt>ㄒㄧㄥˊ</rt></ruby>', '<ruby>圓<rt>ㄩㄢˊ</rt></ruby><ruby>形<rt>ㄒㄧㄥˊ</rt></ruby>', '<ruby>正<rt>ㄓㄥˋ</rt></ruby><ruby>方<rt>ㄈㄤ</rt></ruby><ruby>形<rt>ㄒㄧㄥˊ</rt></ruby>', '<ruby>長<rt>ㄔㄤˊ</rt></ruby><ruby>方<rt>ㄈㄤ</rt></ruby><ruby>形<rt>ㄒㄧㄥˊ</rt></ruby>'], correct: 2 },
+                { question: '<ruby>三<rt>ㄙㄢ</rt></ruby><ruby>角<rt>ㄐㄧㄠˇ</rt></ruby><ruby>形<rt>ㄒㄧㄥˊ</rt></ruby><ruby>有<rt>ㄧㄡˇ</rt></ruby><ruby>幾<rt>ㄐㄧˇ</rt></ruby><ruby>個<rt>˙ㄍㄜ</rt></ruby><ruby>角<rt>ㄐㄧㄠˇ</rt></ruby>？', options: ['2<ruby>個<rt>˙ㄍㄜ</rt></ruby>', '3<ruby>個<rt>˙ㄍㄜ</rt></ruby>', '4<ruby>個<rt>˙ㄍㄜ</rt></ruby>', '5<ruby>個<rt>˙ㄍㄜ</rt></ruby>'], correct: 1 },
+                { question: '<ruby>正<rt>ㄓㄥˋ</rt></ruby><ruby>方<rt>ㄈㄤ</rt></ruby><ruby>形<rt>ㄒㄧㄥˊ</rt></ruby><ruby>有<rt>ㄧㄡˇ</rt></ruby><ruby>幾<rt>ㄐㄧˇ</rt></ruby><ruby>條<rt>ㄊㄧㄠˊ</rt></ruby><ruby>邊<rt>ㄅㄧㄢ</rt></ruby>？', options: ['2<ruby>條<rt>ㄊㄧㄠˊ</rt></ruby>', '3<ruby>條<rt>ㄊㄧㄠˊ</rt></ruby>', '4<ruby>條<rt>ㄊㄧㄠˊ</rt></ruby>', '5<ruby>條<rt>ㄊㄧㄠˊ</rt></ruby>'], correct: 2 },
+                { question: '<ruby>圓<rt>ㄩㄢˊ</rt></ruby><ruby>形<rt>ㄒㄧㄥˊ</rt></ruby><ruby>有<rt>ㄧㄡˇ</rt></ruby><ruby>幾<rt>ㄐㄧˇ</rt></ruby><ruby>個<rt>˙ㄍㄜ</rt></ruby><ruby>角<rt>ㄐㄧㄠˇ</rt></ruby>？', options: ['0<ruby>個<rt>˙ㄍㄜ</rt></ruby>', '1<ruby>個<rt>˙ㄍㄜ</rt></ruby>', '3<ruby>個<rt>˙ㄍㄜ</rt></ruby>', '4<ruby>個<rt>˙ㄍㄜ</rt></ruby>'], correct: 0 }
             ]
         };
 
-        const subjectTitles = {
-            zhuyin: '📖 注音符號',
-            chinese: '🈯 認識國字',
-            english: '🔤 英文字母',
-            math: '🔢 數學運算'
+        // 題庫 - 一年級下學期
+        const semester2Questions = {
+            chinese: [
+                { question: '「<ruby>多<rt>ㄉㄨㄛ</rt></ruby>」<ruby>的<rt>˙ㄉㄜ</rt></ruby><ruby>相<rt>ㄒㄧㄤ</rt></ruby><ruby>反<rt>ㄈㄢˇ</rt></ruby><ruby>詞<rt>ㄘˊ</rt></ruby><ruby>是<rt>ㄕˋ</rt></ruby>？', options: ['<ruby>少<rt>ㄕㄠˇ</rt></ruby>', '<ruby>小<rt>ㄒㄧㄠˇ</rt></ruby>', '<ruby>大<rt>ㄉㄚˋ</rt></ruby>', '<ruby>短<rt>ㄉㄨㄢˇ</rt></ruby>'], correct: 0 },
+                { question: '「<ruby>長<rt>ㄔㄤˊ</rt></ruby>」<ruby>的<rt>˙ㄉㄜ</rt></ruby><ruby>相<rt>ㄒㄧㄤ</rt></ruby><ruby>反<rt>ㄈㄢˇ</rt></ruby><ruby>詞<rt>ㄘˊ</rt></ruby><ruby>是<rt>ㄕˋ</rt></ruby>？', options: ['<ruby>高<rt>ㄍㄠ</rt></ruby>', '<ruby>矮<rt>ㄞˇ</rt></ruby>', '<ruby>短<rt>ㄉㄨㄢˇ</rt></ruby>', '<ruby>小<rt>ㄒㄧㄠˇ</rt></ruby>'], correct: 2 },
+                { question: '「<ruby>快<rt>ㄎㄨㄞˋ</rt></ruby>」<ruby>的<rt>˙ㄉㄜ</rt></ruby><ruby>相<rt>ㄒㄧㄤ</rt></ruby><ruby>反<rt>ㄈㄢˇ</rt></ruby><ruby>詞<rt>ㄘˊ</rt></ruby><ruby>是<rt>ㄕˋ</rt></ruby>？', options: ['<ruby>快<rt>ㄎㄨㄞˋ</rt></ruby>', '<ruby>慢<rt>ㄇㄢˋ</rt></ruby>', '<ruby>急<rt>ㄐㄧˊ</rt></ruby>', '<ruby>好<rt>ㄏㄠˇ</rt></ruby>'], correct: 1 },
+                { question: '「<ruby>花<rt>ㄏㄨㄚ</rt></ruby>」<ruby>的<rt>˙ㄉㄜ</rt></ruby><ruby>部<rt>ㄅㄨˋ</rt></ruby><ruby>首<rt>ㄕㄡˇ</rt></ruby><ruby>是<rt>ㄕˋ</rt></ruby>？', options: ['<ruby>木<rt>ㄇㄨˋ</rt></ruby><ruby>部<rt>ㄅㄨˋ</rt></ruby>', '<ruby>草<rt>ㄘㄠˇ</rt></ruby><ruby>部<rt>ㄅㄨˋ</rt></ruby>', '<ruby>水<rt>ㄕㄨㄟˇ</rt></ruby><ruby>部<rt>ㄅㄨˋ</rt></ruby>', '<ruby>火<rt>ㄏㄨㄛˇ</rt></ruby><ruby>部<rt>ㄅㄨˋ</rt></ruby>'], correct: 1 },
+                { question: '「<ruby>河<rt>ㄏㄜˊ</rt></ruby>」<ruby>的<rt>˙ㄉㄜ</rt></ruby><ruby>部<rt>ㄅㄨˋ</rt></ruby><ruby>首<rt>ㄕㄡˇ</rt></ruby><ruby>是<rt>ㄕˋ</rt></ruby>？', options: ['<ruby>木<rt>ㄇㄨˋ</rt></ruby><ruby>部<rt>ㄅㄨˋ</rt></ruby>', '<ruby>水<rt>ㄕㄨㄟˇ</rt></ruby><ruby>部<rt>ㄅㄨˋ</rt></ruby>', '<ruby>火<rt>ㄏㄨㄛˇ</rt></ruby><ruby>部<rt>ㄅㄨˋ</rt></ruby>', '<ruby>土<rt>ㄊㄨˇ</rt></ruby><ruby>部<rt>ㄅㄨˋ</rt></ruby>'], correct: 1 },
+                { question: '「<ruby>明<rt>ㄇㄧㄥˊ</rt></ruby>」<ruby>是<rt>ㄕˋ</rt></ruby><ruby>由<rt>ㄧㄡˊ</rt></ruby><ruby>哪<rt>ㄋㄚˇ</rt></ruby><ruby>兩<rt>ㄌㄧㄤˇ</rt></ruby><ruby>個<rt>˙ㄍㄜ</rt></ruby><ruby>字<rt>ㄗˋ</rt></ruby><ruby>組<rt>ㄗㄨˇ</rt></ruby><ruby>成<rt>ㄔㄥˊ</rt></ruby>？', options: ['<ruby>日<rt>ㄖˋ</rt></ruby>+<ruby>月<rt>ㄩㄝˋ</rt></ruby>', '<ruby>木<rt>ㄇㄨˋ</rt></ruby>+<ruby>目<rt>ㄇㄨˋ</rt></ruby>', '<ruby>山<rt>ㄕㄢ</rt></ruby>+<ruby>石<rt>ㄕˊ</rt></ruby>', '<ruby>水<rt>ㄕㄨㄟˇ</rt></ruby>+<ruby>火<rt>ㄏㄨㄛˇ</rt></ruby>'], correct: 0 },
+                { question: '「<ruby>休<rt>ㄒㄧㄡ</rt></ruby>」<ruby>是<rt>ㄕˋ</rt></ruby><ruby>由<rt>ㄧㄡˊ</rt></ruby><ruby>哪<rt>ㄋㄚˇ</rt></ruby><ruby>兩<rt>ㄌㄧㄤˇ</rt></ruby><ruby>個<rt>˙ㄍㄜ</rt></ruby><ruby>字<rt>ㄗˋ</rt></ruby><ruby>組<rt>ㄗㄨˇ</rt></ruby><ruby>成<rt>ㄔㄥˊ</rt></ruby>？', options: ['<ruby>人<rt>ㄖㄣˊ</rt></ruby>+<ruby>木<rt>ㄇㄨˋ</rt></ruby>', '<ruby>木<rt>ㄇㄨˋ</rt></ruby>+<ruby>目<rt>ㄇㄨˋ</rt></ruby>', '<ruby>日<rt>ㄖˋ</rt></ruby>+<ruby>月<rt>ㄩㄝˋ</rt></ruby>', '<ruby>山<rt>ㄕㄢ</rt></ruby>+<ruby>水<rt>ㄕㄨㄟˇ</rt></ruby>'], correct: 0 },
+                { question: '「<ruby>森<rt>ㄙㄣ</rt></ruby>」<ruby>有<rt>ㄧㄡˇ</rt></ruby><ruby>幾<rt>ㄐㄧˇ</rt></ruby><ruby>個<rt>˙ㄍㄜ</rt></ruby>「<ruby>木<rt>ㄇㄨˋ</rt></ruby>」？', options: ['1<ruby>個<rt>˙ㄍㄜ</rt></ruby>', '2<ruby>個<rt>˙ㄍㄜ</rt></ruby>', '3<ruby>個<rt>˙ㄍㄜ</rt></ruby>', '4<ruby>個<rt>˙ㄍㄜ</rt></ruby>'], correct: 2 }
+            ],
+            english: [
+                { question: 'N <ruby>後<rt>ㄏㄡˋ</rt></ruby><ruby>面<rt>ㄇㄧㄢˋ</rt></ruby><ruby>是<rt>ㄕˋ</rt></ruby><ruby>哪<rt>ㄋㄚˇ</rt></ruby><ruby>個<rt>˙ㄍㄜ</rt></ruby><ruby>字<rt>ㄗˋ</rt></ruby><ruby>母<rt>ㄇㄨˇ</rt></ruby>？', options: ['M', 'O', 'P', 'Q'], correct: 1 },
+                { question: 'S <ruby>前<rt>ㄑㄧㄢˊ</rt></ruby><ruby>面<rt>ㄇㄧㄢˋ</rt></ruby><ruby>是<rt>ㄕˋ</rt></ruby><ruby>哪<rt>ㄋㄚˇ</rt></ruby><ruby>個<rt>˙ㄍㄜ</rt></ruby><ruby>字<rt>ㄗˋ</rt></ruby><ruby>母<rt>ㄇㄨˇ</rt></ruby>？', options: ['P', 'Q', 'R', 'T'], correct: 2 },
+                { question: 'W <ruby>後<rt>ㄏㄡˋ</rt></ruby><ruby>面<rt>ㄇㄧㄢˋ</rt></ruby><ruby>是<rt>ㄕˋ</rt></ruby><ruby>哪<rt>ㄋㄚˇ</rt></ruby><ruby>個<rt>˙ㄍㄜ</rt></ruby><ruby>字<rt>ㄗˋ</rt></ruby><ruby>母<rt>ㄇㄨˇ</rt></ruby>？', options: ['U', 'V', 'X', 'Y'], correct: 2 },
+                { question: 'Z <ruby>前<rt>ㄑㄧㄢˊ</rt></ruby><ruby>面<rt>ㄇㄧㄢˋ</rt></ruby><ruby>是<rt>ㄕˋ</rt></ruby><ruby>哪<rt>ㄋㄚˇ</rt></ruby><ruby>個<rt>˙ㄍㄜ</rt></ruby><ruby>字<rt>ㄗˋ</rt></ruby><ruby>母<rt>ㄇㄨˇ</rt></ruby>？', options: ['W', 'X', 'Y', 'V'], correct: 2 },
+                { question: 'Book <ruby>的<rt>˙ㄉㄜ</rt></ruby><ruby>中<rt>ㄓㄨㄥ</rt></ruby><ruby>文<rt>ㄨㄣˊ</rt></ruby><ruby>是<rt>ㄕˋ</rt></ruby>？', options: ['<ruby>書<rt>ㄕㄨ</rt></ruby>', '<ruby>筆<rt>ㄅㄧˇ</rt></ruby>', '<ruby>桌<rt>ㄓㄨㄛ</rt></ruby><ruby>子<rt>˙ㄗ</rt></ruby>', '<ruby>椅<rt>ㄧˇ</rt></ruby><ruby>子<rt>˙ㄗ</rt></ruby>'], correct: 0 },
+                { question: 'Sun (<ruby>太<rt>ㄊㄞˋ</rt></ruby><ruby>陽<rt>ㄧㄤˊ</rt></ruby>) <ruby>的<rt>˙ㄉㄜ</rt></ruby><ruby>第<rt>ㄉㄧˋ</rt></ruby><ruby>一<rt>ㄧ</rt></ruby><ruby>個<rt>˙ㄍㄜ</rt></ruby><ruby>字<rt>ㄗˋ</rt></ruby><ruby>母<rt>ㄇㄨˇ</rt></ruby><ruby>是<rt>ㄕˋ</rt></ruby>？', options: ['R', 'S', 'T', 'U'], correct: 1 },
+                { question: 'Tree (<ruby>樹<rt>ㄕㄨˋ</rt></ruby>) <ruby>有<rt>ㄧㄡˇ</rt></ruby><ruby>幾<rt>ㄐㄧˇ</rt></ruby><ruby>個<rt>˙ㄍㄜ</rt></ruby><ruby>字<rt>ㄗˋ</rt></ruby><ruby>母<rt>ㄇㄨˇ</rt></ruby>？', options: ['3', '4', '5', '6'], correct: 1 },
+                { question: 'Pen (<ruby>筆<rt>ㄅㄧˇ</rt></ruby>) <ruby>的<rt>˙ㄉㄜ</rt></ruby><ruby>第<rt>ㄉㄧˋ</rt></ruby><ruby>一<rt>ㄧ</rt></ruby><ruby>個<rt>˙ㄍㄜ</rt></ruby><ruby>字<rt>ㄗˋ</rt></ruby><ruby>母<rt>ㄇㄨˇ</rt></ruby><ruby>是<rt>ㄕˋ</rt></ruby>？', options: ['N', 'O', 'P', 'Q'], correct: 2 }
+            ],
+            math: [
+                { question: '11 + 3 = ?', options: ['12', '13', '14', '15'], correct: 2 },
+                { question: '15 - 7 = ?', options: ['6', '7', '8', '9'], correct: 2 },
+                { question: '12 + 5 = ?', options: ['15', '16', '17', '18'], correct: 2 },
+                { question: '18 - 9 = ?', options: ['7', '8', '9', '10'], correct: 2 },
+                { question: '14 + 3 = ?', options: ['15', '16', '17', '18'], correct: 2 },
+                { question: '20 - 8 = ?', options: ['10', '11', '12', '13'], correct: 2 },
+                { question: '13 + 6 = ?', options: ['17', '18', '19', '20'], correct: 2 },
+                { question: '16 - 7 = ?', options: ['7', '8', '9', '10'], correct: 2 },
+                { question: '11 + 9 = ?', options: ['18', '19', '20', '21'], correct: 2 },
+                { question: '19 - 5 = ?', options: ['12', '13', '14', '15'], correct: 2 }
+            ],
+            clock: [
+                { question: '<ruby>時<rt>ㄕˊ</rt></ruby><ruby>鐘<rt>ㄓㄨㄥ</rt></ruby><ruby>上<rt>ㄕㄤˋ</rt></ruby><ruby>的<rt>˙ㄉㄜ</rt></ruby><ruby>短<rt>ㄉㄨㄢˇ</rt></ruby><ruby>針<rt>ㄓㄣ</rt></ruby><ruby>指<rt>ㄓˇ</rt></ruby><ruby>向<rt>ㄒㄧㄤˋ</rt></ruby>3，<ruby>長<rt>ㄔㄤˊ</rt></ruby><ruby>針<rt>ㄓㄣ</rt></ruby><ruby>指<rt>ㄓˇ</rt></ruby><ruby>向<rt>ㄒㄧㄤˋ</rt></ruby>12，<ruby>現<rt>ㄒㄧㄢˋ</rt></ruby><ruby>在<rt>ㄗㄞˋ</rt></ruby><ruby>是<rt>ㄕˋ</rt></ruby><ruby>幾<rt>ㄐㄧˇ</rt></ruby><ruby>點<rt>ㄉㄧㄢˇ</rt></ruby>？', options: ['2<ruby>點<rt>ㄉㄧㄢˇ</rt></ruby>', '3<ruby>點<rt>ㄉㄧㄢˇ</rt></ruby>', '4<ruby>點<rt>ㄉㄧㄢˇ</rt></ruby>', '12<ruby>點<rt>ㄉㄧㄢˇ</rt></ruby>'], correct: 1, clockTime: {hour: 3, minute: 0} },
+                { question: '<ruby>短<rt>ㄉㄨㄢˇ</rt></ruby><ruby>針<rt>ㄓㄣ</rt></ruby><ruby>指<rt>ㄓˇ</rt></ruby><ruby>向<rt>ㄒㄧㄤˋ</rt></ruby>6，<ruby>長<rt>ㄔㄤˊ</rt></ruby><ruby>針<rt>ㄓㄣ</rt></ruby><ruby>指<rt>ㄓˇ</rt></ruby><ruby>向<rt>ㄒㄧㄤˋ</rt></ruby>12，<ruby>現<rt>ㄒㄧㄢˋ</rt></ruby><ruby>在<rt>ㄗㄞˋ</rt></ruby><ruby>是<rt>ㄕˋ</rt></ruby><ruby>幾<rt>ㄐㄧˇ</rt></ruby><ruby>點<rt>ㄉㄧㄢˇ</rt></ruby>？', options: ['5<ruby>點<rt>ㄉㄧㄢˇ</rt></ruby>', '6<ruby>點<rt>ㄉㄧㄢˇ</rt></ruby>', '7<ruby>點<rt>ㄉㄧㄢˇ</rt></ruby>', '12<ruby>點<rt>ㄉㄧㄢˇ</rt></ruby>'], correct: 1, clockTime: {hour: 6, minute: 0} },
+                { question: '<ruby>短<rt>ㄉㄨㄢˇ</rt></ruby><ruby>針<rt>ㄓㄣ</rt></ruby><ruby>指<rt>ㄓˇ</rt></ruby><ruby>向<rt>ㄒㄧㄤˋ</rt></ruby>9，<ruby>長<rt>ㄔㄤˊ</rt></ruby><ruby>針<rt>ㄓㄣ</rt></ruby><ruby>指<rt>ㄓˇ</rt></ruby><ruby>向<rt>ㄒㄧㄤˋ</rt></ruby>6，<ruby>現<rt>ㄒㄧㄢˋ</rt></ruby><ruby>在<rt>ㄗㄞˋ</rt></ruby><ruby>是<rt>ㄕˋ</rt></ruby><ruby>幾<rt>ㄐㄧˇ</rt></ruby><ruby>點<rt>ㄉㄧㄢˇ</rt></ruby><ruby>半<rt>ㄅㄢˋ</rt></ruby>？', options: ['8<ruby>點<rt>ㄉㄧㄢˇ</rt></ruby><ruby>半<rt>ㄅㄢˋ</rt></ruby>', '9<ruby>點<rt>ㄉㄧㄢˇ</rt></ruby><ruby>半<rt>ㄅㄢˋ</rt></ruby>', '10<ruby>點<rt>ㄉㄧㄢˇ</rt></ruby><ruby>半<rt>ㄅㄢˋ</rt></ruby>', '6<ruby>點<rt>ㄉㄧㄢˇ</rt></ruby><ruby>半<rt>ㄅㄢˋ</rt></ruby>'], correct: 1, clockTime: {hour: 9, minute: 30} },
+                { question: '<ruby>短<rt>ㄉㄨㄢˇ</rt></ruby><ruby>針<rt>ㄓㄣ</rt></ruby><ruby>指<rt>ㄓˇ</rt></ruby><ruby>向<rt>ㄒㄧㄤˋ</rt></ruby>12，<ruby>長<rt>ㄔㄤˊ</rt></ruby><ruby>針<rt>ㄓㄣ</rt></ruby><ruby>指<rt>ㄓˇ</rt></ruby><ruby>向<rt>ㄒㄧㄤˋ</rt></ruby>12，<ruby>現<rt>ㄒㄧㄢˋ</rt></ruby><ruby>在<rt>ㄗㄞˋ</rt></ruby><ruby>是<rt>ㄕˋ</rt></ruby><ruby>幾<rt>ㄐㄧˇ</rt></ruby><ruby>點<rt>ㄉㄧㄢˇ</rt></ruby>？', options: ['11<ruby>點<rt>ㄉㄧㄢˇ</rt></ruby>', '12<ruby>點<rt>ㄉㄧㄢˇ</rt></ruby>', '1<ruby>點<rt>ㄉㄧㄢˇ</rt></ruby>', '6<ruby>點<rt>ㄉㄧㄢˇ</rt></ruby>'], correct: 1, clockTime: {hour: 12, minute: 0} },
+                { question: '<ruby>短<rt>ㄉㄨㄢˇ</rt></ruby><ruby>針<rt>ㄓㄣ</rt></ruby><ruby>指<rt>ㄓˇ</rt></ruby><ruby>向<rt>ㄒㄧㄤˋ</rt></ruby>2，<ruby>長<rt>ㄔㄤˊ</rt></ruby><ruby>針<rt>ㄓㄣ</rt></ruby><ruby>指<rt>ㄓˇ</rt></ruby><ruby>向<rt>ㄒㄧㄤˋ</rt></ruby>6，<ruby>現<rt>ㄒㄧㄢˋ</rt></ruby><ruby>在<rt>ㄗㄞˋ</rt></ruby><ruby>是<rt>ㄕˋ</rt></ruby><ruby>幾<rt>ㄐㄧˇ</rt></ruby><ruby>點<rt>ㄉㄧㄢˇ</rt></ruby><ruby>半<rt>ㄅㄢˋ</rt></ruby>？', options: ['1<ruby>點<rt>ㄉㄧㄢˇ</rt></ruby><ruby>半<rt>ㄅㄢˋ</rt></ruby>', '2<ruby>點<rt>ㄉㄧㄢˇ</rt></ruby><ruby>半<rt>ㄅㄢˋ</rt></ruby>', '3<ruby>點<rt>ㄉㄧㄢˇ</rt></ruby><ruby>半<rt>ㄅㄢˋ</rt></ruby>', '6<ruby>點<rt>ㄉㄧㄢˇ</rt></ruby><ruby>半<rt>ㄅㄢˋ</rt></ruby>'], correct: 1, clockTime: {hour: 2, minute: 30} },
+                { question: '<ruby>短<rt>ㄉㄨㄢˇ</rt></ruby><ruby>針<rt>ㄓㄣ</rt></ruby><ruby>指<rt>ㄓˇ</rt></ruby><ruby>向<rt>ㄒㄧㄤˋ</rt></ruby>7，<ruby>長<rt>ㄔㄤˊ</rt></ruby><ruby>針<rt>ㄓㄣ</rt></ruby><ruby>指<rt>ㄓˇ</rt></ruby><ruby>向<rt>ㄒㄧㄤˋ</rt></ruby>12，<ruby>現<rt>ㄒㄧㄢˋ</rt></ruby><ruby>在<rt>ㄗㄞˋ</rt></ruby><ruby>是<rt>ㄕˋ</rt></ruby><ruby>幾<rt>ㄐㄧˇ</rt></ruby><ruby>點<rt>ㄉㄧㄢˇ</rt></ruby>？', options: ['6<ruby>點<rt>ㄉㄧㄢˇ</rt></ruby>', '7<ruby>點<rt>ㄉㄧㄢˇ</rt></ruby>', '8<ruby>點<rt>ㄉㄧㄢˇ</rt></ruby>', '12<ruby>點<rt>ㄉㄧㄢˇ</rt></ruby>'], correct: 1, clockTime: {hour: 7, minute: 0} }
+            ],
+            money: [
+                { question: '<ruby>這<rt>ㄓㄜˋ</rt></ruby><ruby>是<rt>ㄕˋ</rt></ruby><ruby>多<rt>ㄉㄨㄛ</rt></ruby><ruby>少<rt>ㄕㄠˇ</rt></ruby><ruby>錢<rt>ㄑㄧㄢˊ</rt></ruby>？ 1元 💰', options: ['1<ruby>元<rt>ㄩㄢˊ</rt></ruby>', '5<ruby>元<rt>ㄩㄢˊ</rt></ruby>', '10<ruby>元<rt>ㄩㄢˊ</rt></ruby>', '50<ruby>元<rt>ㄩㄢˊ</rt></ruby>'], correct: 0, coin: 1 },
+                { question: '<ruby>這<rt>ㄓㄜˋ</rt></ruby><ruby>是<rt>ㄕˋ</rt></ruby><ruby>多<rt>ㄉㄨㄛ</rt></ruby><ruby>少<rt>ㄕㄠˇ</rt></ruby><ruby>錢<rt>ㄑㄧㄢˊ</rt></ruby>？ 5元 🪙', options: ['1<ruby>元<rt>ㄩㄢˊ</rt></ruby>', '5<ruby>元<rt>ㄩㄢˊ</rt></ruby>', '10<ruby>元<rt>ㄩㄢˊ</rt></ruby>', '50<ruby>元<rt>ㄩㄢˊ</rt></ruby>'], correct: 1, coin: 5 },
+                { question: '<ruby>這<rt>ㄓㄜˋ</rt></ruby><ruby>是<rt>ㄕˋ</rt></ruby><ruby>多<rt>ㄉㄨㄛ</rt></ruby><ruby>少<rt>ㄕㄠˇ</rt></ruby><ruby>錢<rt>ㄑㄧㄢˊ</rt></ruby>？ 10元 🪙', options: ['1<ruby>元<rt>ㄩㄢˊ</rt></ruby>', '5<ruby>元<rt>ㄩㄢˊ</rt></ruby>', '10<ruby>元<rt>ㄩㄢˊ</rt></ruby>', '50<ruby>元<rt>ㄩㄢˊ</rt></ruby>'], correct: 2, coin: 10 },
+                { question: '1<ruby>個<rt>˙ㄍㄜ</rt></ruby>5<ruby>元<rt>ㄩㄢˊ</rt></ruby> + 1<ruby>個<rt>˙ㄍㄜ</rt></ruby>10<ruby>元<rt>ㄩㄢˊ</rt></ruby> = <ruby>多<rt>ㄉㄨㄛ</rt></ruby><ruby>少<rt>ㄕㄠˇ</rt></ruby><ruby>錢<rt>ㄑㄧㄢˊ</rt></ruby>？', options: ['10<ruby>元<rt>ㄩㄢˊ</rt></ruby>', '15<ruby>元<rt>ㄩㄢˊ</rt></ruby>', '20<ruby>元<rt>ㄩㄢˊ</rt></ruby>', '50<ruby>元<rt>ㄩㄢˊ</rt></ruby>'], correct: 1 },
+                { question: '2<ruby>個<rt>˙ㄍㄜ</rt></ruby>10<ruby>元<rt>ㄩㄢˊ</rt></ruby> = <ruby>多<rt>ㄉㄨㄛ</rt></ruby><ruby>少<rt>ㄕㄠˇ</rt></ruby><ruby>錢<rt>ㄑㄧㄢˊ</rt></ruby>？', options: ['10<ruby>元<rt>ㄩㄢˊ</rt></ruby>', '15<ruby>元<rt>ㄩㄢˊ</rt></ruby>', '20<ruby>元<rt>ㄩㄢˊ</rt></ruby>', '50<ruby>元<rt>ㄩㄢˊ</rt></ruby>'], correct: 2 },
+                { question: '5<ruby>個<rt>˙ㄍㄜ</rt></ruby>1<ruby>元<rt>ㄩㄢˊ</rt></ruby> = <ruby>多<rt>ㄉㄨㄛ</rt></ruby><ruby>少<rt>ㄕㄠˇ</rt></ruby><ruby>錢<rt>ㄑㄧㄢˊ</rt></ruby>？', options: ['1<ruby>元<rt>ㄩㄢˊ</rt></ruby>', '5<ruby>元<rt>ㄩㄢˊ</rt></ruby>', '10<ruby>元<rt>ㄩㄢˊ</rt></ruby>', '15<ruby>元<rt>ㄩㄢˊ</rt></ruby>'], correct: 1 }
+            ]
         };
+
+        const subjectConfig = {
+            1: { // 一年級上學期
+                zhuyin: { icon: '📖', title: '<ruby>注<rt>ㄓㄨˋ</rt></ruby><ruby>音<rt>ㄧㄣ</rt></ruby><ruby>符<rt>ㄈㄨˊ</rt></ruby><ruby>號<rt>ㄏㄠˋ</rt></ruby>', desc: '<ruby>學<rt>ㄒㄩㄝˊ</rt></ruby><ruby>習<rt>ㄒㄧˊ</rt></ruby> ㄅㄆㄇㄈ', border: '#ff6b6b' },
+                chinese: { icon: '🈯', title: '<ruby>認<rt>ㄖㄣˋ</rt></ruby><ruby>識<rt>ㄕˋ</rt></ruby><ruby>國<rt>ㄍㄨㄛˊ</rt></ruby><ruby>字<rt>ㄗˋ</rt></ruby>', desc: '<ruby>學<rt>ㄒㄩㄝˊ</rt></ruby><ruby>習<rt>ㄒㄧˊ</rt></ruby><ruby>簡<rt>ㄐㄧㄢˇ</rt></ruby><ruby>單<rt>ㄉㄢ</rt></ruby><ruby>國<rt>ㄍㄨㄛˊ</rt></ruby><ruby>字<rt>ㄗˋ</rt></ruby>', border: '#4ecdc4' },
+                english: { icon: '🔤', title: '<ruby>英<rt>ㄧㄥ</rt></ruby><ruby>文<rt>ㄨㄣˊ</rt></ruby><ruby>字<rt>ㄗˋ</rt></ruby><ruby>母<rt>ㄇㄨˇ</rt></ruby>', desc: '<ruby>學<rt>ㄒㄩㄝˊ</rt></ruby><ruby>習<rt>ㄒㄧˊ</rt></ruby> A-M', border: '#95e1d3' },
+                math: { icon: '🔢', title: '<ruby>數<rt>ㄕㄨˋ</rt></ruby><ruby>學<rt>ㄒㄩㄝˊ</rt></ruby><ruby>運<rt>ㄩㄣˋ</rt></ruby><ruby>算<rt>ㄙㄨㄢˋ</rt></ruby>', desc: '10<ruby>以<rt>ㄧˇ</rt></ruby><ruby>內<rt>ㄋㄟˋ</rt></ruby><ruby>加<rt>ㄐㄧㄚ</rt></ruby><ruby>減<rt>ㄐㄧㄢˇ</rt></ruby>', border: '#f38181' },
+                shapes: { icon: '🔷', title: '<ruby>認<rt>ㄖㄣˋ</rt></ruby><ruby>識<rt>ㄕˋ</rt></ruby><ruby>形<rt>ㄒㄧㄥˊ</rt></ruby><ruby>狀<rt>ㄓㄨㄤˋ</rt></ruby>', desc: '<ruby>圓<rt>ㄩㄢˊ</rt></ruby><ruby>形<rt>ㄒㄧㄥˊ</rt></ruby>、<ruby>三<rt>ㄙㄢ</rt></ruby><ruby>角<rt>ㄐㄧㄠˇ</rt></ruby><ruby>形<rt>ㄒㄧㄥˊ</rt></ruby>、<ruby>正<rt>ㄓㄥˋ</rt></ruby><ruby>方<rt>ㄈㄤ</rt></ruby><ruby>形<rt>ㄒㄧㄥˊ</rt></ruby>', border: '#a29bfe' }
+            },
+            2: { // 一年級下學期
+                chinese: { icon: '🈯', title: '<ruby>認<rt>ㄖㄣˋ</rt></ruby><ruby>識<rt>ㄕˋ</rt></ruby><ruby>國<rt>ㄍㄨㄛˊ</rt></ruby><ruby>字<rt>ㄗˋ</rt></ruby>', desc: '<ruby>更<rt>ㄍㄥˋ</rt></ruby><ruby>多<rt>ㄉㄨㄛ</rt></ruby><ruby>國<rt>ㄍㄨㄛˊ</rt></ruby><ruby>字<rt>ㄗˋ</rt></ruby>、<ruby>部<rt>ㄅㄨˋ</rt></ruby><ruby>首<rt>ㄕㄡˇ</rt></ruby>', border: '#4ecdc4' },
+                english: { icon: '🔤', title: '<ruby>英<rt>ㄧㄥ</rt></ruby><ruby>文<rt>ㄨㄣˊ</rt></ruby><ruby>字<rt>ㄗˋ</rt></ruby><ruby>母<rt>ㄇㄨˇ</rt></ruby>', desc: '<ruby>學<rt>ㄒㄩㄝˊ</rt></ruby><ruby>習<rt>ㄒㄧˊ</rt></ruby> N-Z', border: '#95e1d3' },
+                math: { icon: '🔢', title: '<ruby>數<rt>ㄕㄨˋ</rt></ruby><ruby>學<rt>ㄒㄩㄝˊ</rt></ruby><ruby>運<rt>ㄩㄣˋ</rt></ruby><ruby>算<rt>ㄙㄨㄢˋ</rt></ruby>', desc: '20<ruby>以<rt>ㄧˇ</rt></ruby><ruby>內<rt>ㄋㄟˋ</rt></ruby><ruby>加<rt>ㄐㄧㄚ</rt></ruby><ruby>減<rt>ㄐㄧㄢˇ</rt></ruby>', border: '#f38181' },
+                clock: { icon: '🕐', title: '<ruby>認<rt>ㄖㄣˋ</rt></ruby><ruby>識<rt>ㄕˋ</rt></ruby><ruby>時<rt>ㄕˊ</rt></ruby><ruby>鐘<rt>ㄓㄨㄥ</rt></ruby>', desc: '<ruby>看<rt>ㄎㄢˋ</rt></ruby><ruby>時<rt>ㄕˊ</rt></ruby><ruby>鐘<rt>ㄓㄨㄥ</rt></ruby><ruby>報<rt>ㄅㄠˋ</rt></ruby><ruby>時<rt>ㄕˊ</rt></ruby>', border: '#ffa502' },
+                money: { icon: '💰', title: '<ruby>認<rt>ㄖㄣˋ</rt></ruby><ruby>識<rt>ㄕˋ</rt></ruby><ruby>錢<rt>ㄑㄧㄢˊ</rt></ruby><ruby>幣<rt>ㄅㄧˋ</rt></ruby>', desc: '<ruby>認<rt>ㄖㄣˋ</rt></ruby><ruby>識<rt>ㄕˋ</rt></ruby>1、5、10<ruby>元<rt>ㄩㄢˊ</rt></ruby>', border: '#ff6348' }
+            }
+        };
+
+        function selectSemester(sem) {
+            currentSemester = sem;
+            document.getElementById('sem1Btn').classList.toggle('active', sem === 1);
+            document.getElementById('sem2Btn').classList.toggle('active', sem === 2);
+            renderSubjectMenu();
+        }
+
+        function renderSubjectMenu() {
+            const menu = document.getElementById('subjectMenu');
+            menu.innerHTML = '';
+            const config = subjectConfig[currentSemester];
+
+            Object.keys(config).forEach(subject => {
+                const card = document.createElement('div');
+                card.className = `subject-card ${subject}`;
+                card.style.borderTopColor = config[subject].border;
+                card.onclick = () => startGame(subject);
+                card.innerHTML = `
+                    <div class="subject-icon">${config[subject].icon}</div>
+                    <div class="subject-title">${config[subject].title}</div>
+                    <div class="subject-desc">${config[subject].desc}</div>
+                `;
+                menu.appendChild(card);
+            });
+        }
 
         function startGame(subject) {
             currentSubject = subject;
-            currentQuestions = shuffleArray([...questionBank[subject]]).slice(0, 5);
+            const questions = currentSemester === 1 ? semester1Questions[subject] : semester2Questions[subject];
+            currentQuestions = shuffleArray([...questions]).slice(0, 5);
             currentQuestionIndex = 0;
             subjectScore = 0;
 
             document.getElementById('subjectMenu').style.display = 'none';
             document.getElementById('gameContainer').classList.add('active');
-            document.getElementById('gameTitle').textContent = subjectTitles[subject];
+            document.getElementById('gameTitle').innerHTML = subjectConfig[currentSemester][subject].icon + ' ' + subjectConfig[currentSemester][subject].title;
 
             showQuestion();
         }
@@ -667,11 +740,24 @@
             }
 
             const question = currentQuestions[currentQuestionIndex];
-            document.getElementById('progress').textContent =
-                `第 ${currentQuestionIndex + 1} 題 / 共 ${currentQuestions.length} 題`;
-            document.getElementById('question').textContent = question.question;
+            document.getElementById('progress').innerHTML = `<ruby>第<rt>ㄉㄧˋ</rt></ruby> ${currentQuestionIndex + 1} <ruby>題<rt>ㄊㄧˊ</rt></ruby> / <ruby>共<rt>ㄍㄨㄥˋ</rt></ruby> ${currentQuestions.length} <ruby>題<rt>ㄊㄧˊ</rt></ruby>`;
+            document.getElementById('question').innerHTML = question.question;
             document.getElementById('feedback').textContent = '';
             document.getElementById('feedback').className = 'feedback';
+
+            // 清空額外顯示區域
+            const extraDiv = document.getElementById('questionExtra');
+            extraDiv.innerHTML = '';
+
+            // 如果是時鐘題目，顯示時鐘
+            if (question.clockTime) {
+                extraDiv.innerHTML = createClock(question.clockTime.hour, question.clockTime.minute);
+            }
+
+            // 如果是錢幣題目，顯示錢幣
+            if (question.coin) {
+                extraDiv.innerHTML = `<div class="coin-display">${question.coin === 1 ? '💰' : '🪙'}</div>`;
+            }
 
             const optionsContainer = document.getElementById('options');
             optionsContainer.innerHTML = '';
@@ -679,10 +765,27 @@
             question.options.forEach((option, index) => {
                 const button = document.createElement('button');
                 button.className = 'option-btn';
-                button.textContent = option;
+                button.innerHTML = option;
                 button.onclick = () => checkAnswer(index);
                 optionsContainer.appendChild(button);
             });
+        }
+
+        function createClock(hour, minute) {
+            const hourAngle = (hour % 12) * 30 + (minute / 60) * 30;
+            const minuteAngle = minute * 6;
+
+            return `
+                <div class="clock-display">
+                    <div class="hour-hand" style="transform: translateX(-50%) rotate(${hourAngle}deg)"></div>
+                    <div class="minute-hand" style="transform: translateX(-50%) rotate(${minuteAngle}deg)"></div>
+                    <div class="clock-center"></div>
+                    <div class="clock-number" style="top: 10px; left: 50%; transform: translateX(-50%);">12</div>
+                    <div class="clock-number" style="top: 50%; right: 10px; transform: translateY(-50%);">3</div>
+                    <div class="clock-number" style="bottom: 10px; left: 50%; transform: translateX(-50%);">6</div>
+                    <div class="clock-number" style="top: 50%; left: 10px; transform: translateY(-50%);">9</div>
+                </div>
+            `;
         }
 
         function checkAnswer(selectedIndex) {
@@ -694,7 +797,7 @@
 
             if (selectedIndex === question.correct) {
                 buttons[selectedIndex].classList.add('correct');
-                feedback.textContent = '🎉 答對了！太棒了！';
+                feedback.innerHTML = '🎉 <ruby>答<rt>ㄉㄚˊ</rt></ruby><ruby>對<rt>ㄉㄨㄟˋ</rt></ruby><ruby>了<rt>˙ㄌㄜ</rt></ruby>！<ruby>太<rt>ㄊㄞˋ</rt></ruby><ruby>棒<rt>ㄅㄤˋ</rt></ruby><ruby>了<rt>˙ㄌㄜ</rt></ruby>！';
                 feedback.className = 'feedback correct';
                 subjectScore += 20;
                 totalScore += 20;
@@ -703,7 +806,7 @@
             } else {
                 buttons[selectedIndex].classList.add('wrong');
                 buttons[question.correct].classList.add('correct');
-                feedback.textContent = '😊 再試試看！正確答案是：' + question.options[question.correct];
+                feedback.innerHTML = '😊 <ruby>再<rt>ㄗㄞˋ</rt></ruby><ruby>試<rt>ㄕˋ</rt></ruby><ruby>試<rt>ㄕˋ</rt></ruby><ruby>看<rt>ㄎㄢˋ</rt></ruby>！<ruby>正<rt>ㄓㄥˋ</rt></ruby><ruby>確<rt>ㄑㄩㄝˋ</rt></ruby><ruby>答<rt>ㄉㄚˊ</rt></ruby><ruby>案<rt>ㄢˋ</rt></ruby><ruby>是<rt>ㄕˋ</rt></ruby>：' + question.options[question.correct];
                 feedback.className = 'feedback wrong';
                 playSound('wrong');
             }
@@ -711,14 +814,14 @@
             setTimeout(() => {
                 currentQuestionIndex++;
                 showQuestion();
-            }, 2500);
+            }, 3000);
         }
 
         function showCelebration() {
             document.getElementById('overlay').classList.add('show');
             document.getElementById('celebration').classList.add('show');
-            document.getElementById('celebrationText').textContent =
-                `你在${subjectTitles[currentSubject]}中獲得了 ${subjectScore} 分！`;
+            document.getElementById('celebrationText').innerHTML =
+                `<ruby>你<rt>ㄋㄧˇ</rt></ruby><ruby>在<rt>ㄗㄞˋ</rt></ruby> ${subjectConfig[currentSemester][currentSubject].title} <ruby>中<rt>ㄓㄨㄥ</rt></ruby><ruby>獲<rt>ㄏㄨㄛˋ</rt></ruby><ruby>得<rt>˙ㄉㄜ</rt></ruby><ruby>了<rt>˙ㄌㄜ</rt></ruby> ${subjectScore} <ruby>分<rt>ㄈㄣ</rt></ruby>！`;
         }
 
         function continuePlaying() {
@@ -746,28 +849,35 @@
         }
 
         function playSound(type) {
-            // 簡單的音效提示（使用Web Audio API可以創建更好的音效）
-            const audio = new AudioContext();
-            const oscillator = audio.createOscillator();
-            const gainNode = audio.createGain();
+            try {
+                const audio = new AudioContext();
+                const oscillator = audio.createOscillator();
+                const gainNode = audio.createGain();
 
-            oscillator.connect(gainNode);
-            gainNode.connect(audio.destination);
+                oscillator.connect(gainNode);
+                gainNode.connect(audio.destination);
 
-            if (type === 'correct') {
-                oscillator.frequency.value = 523.25; // C5
-                oscillator.type = 'sine';
-            } else {
-                oscillator.frequency.value = 246.94; // B3
-                oscillator.type = 'triangle';
+                if (type === 'correct') {
+                    oscillator.frequency.value = 523.25; // C5
+                    oscillator.type = 'sine';
+                } else {
+                    oscillator.frequency.value = 246.94; // B3
+                    oscillator.type = 'triangle';
+                }
+
+                gainNode.gain.setValueAtTime(0.3, audio.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audio.currentTime + 0.5);
+
+                oscillator.start(audio.currentTime);
+                oscillator.stop(audio.currentTime + 0.5);
+            } catch (e) {
+                // 瀏覽器不支援Web Audio API
+                console.log('Audio not supported');
             }
-
-            gainNode.gain.setValueAtTime(0.3, audio.currentTime);
-            gainNode.gain.exponentialRampToValueAtTime(0.01, audio.currentTime + 0.5);
-
-            oscillator.start(audio.currentTime);
-            oscillator.stop(audio.currentTime + 0.5);
         }
+
+        // 初始化顯示一年級上學期的科目
+        renderSubjectMenu();
     </script>
 </body>
 </html>
