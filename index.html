@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>小一學習樂園 🎮</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft JhengHei', 'PingFang TC', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            animation: slideDown 0.5s ease-out;
+        }
+
+        .header h1 {
+            color: white;
+            font-size: 3rem;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+            margin-bottom: 10px;
+        }
+
+        .score-board {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 15px 30px;
+            border-radius: 50px;
+            display: inline-block;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .star {
+            color: #ffd700;
+            font-size: 1.8rem;
+            margin: 0 5px;
+        }
+
+        .subject-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .subject-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-align: center;
+        }
+
+        .subject-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .subject-card.zhuyin {
+            border-top: 6px solid #ff6b6b;
+        }
+
+        .subject-card.chinese {
+            border-top: 6px solid #4ecdc4;
+        }
+
+        .subject-card.english {
+            border-top: 6px solid #95e1d3;
+        }
+
+        .subject-card.math {
+            border-top: 6px solid #f38181;
+        }
+
+        .subject-icon {
+            font-size: 4rem;
+            margin-bottom: 15px;
+        }
+
+        .subject-title {
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .subject-desc {
+            color: #666;
+            font-size: 1rem;
+        }
+
+        .game-container {
+            display: none;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .game-container.active {
+            display: block;
+        }
+
+        .game-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .game-title {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .back-btn {
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background 0.3s;
+            font-weight: bold;
+        }
+
+        .back-btn:hover {
+            background: #ee5a52;
+        }
+
+        .question-container {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .question {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 40px;
+            padding: 30px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .option-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 25px 20px;
+            border-radius: 15px;
+            font-size: 1.8rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .option-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        .option-btn.correct {
+            background: linear-gradient(135deg, #56ab2f 0%, #a8e063 100%);
+            animation: bounce 0.5s;
+        }
+
+        .option-btn.wrong {
+            background: linear-gradient(135deg, #ee0979 0%, #ff6a00 100%);
+            animation: shake 0.5s;
+        }
+
+        .feedback {
+            text-align: center;
+            font-size: 2rem;
+            font-weight: bold;
+            margin-top: 20px;
+            min-height: 40px;
+        }
+
+        .feedback.correct {
+            color: #56ab2f;
+            animation: pulse 0.5s;
+        }
+
+        .feedback.wrong {
+            color: #ee0979;
+            animation: shake 0.5s;
+        }
+
+        .progress {
+            text-align: center;
+            font-size: 1.3rem;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        .celebration {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 50px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            text-align: center;
+            z-index: 1000;
+            animation: bounce 0.5s;
+        }
+
+        .celebration.show {
+            display: block;
+        }
+
+        .celebration h2 {
+            font-size: 3rem;
+            color: #667eea;
+            margin-bottom: 20px;
+        }
+
+        .celebration p {
+            font-size: 1.5rem;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .continue-btn {
+            background: linear-gradient(135deg, #56ab2f 0%, #a8e063 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 25px;
+            font-size: 1.3rem;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.3s;
+        }
+
+        .continue-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 999;
+        }
+
+        .overlay.show {
+            display: block;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .score-board {
+                font-size: 1.2rem;
+                padding: 10px 20px;
+            }
+
+            .subject-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .question {
+                font-size: 1.8rem;
+                padding: 20px;
+            }
+
+            .option-btn {
+                font-size: 1.5rem;
+                padding: 20px 15px;
+            }
+
+            .game-title {
+                font-size: 1.5rem;
+            }
+
+            .celebration h2 {
+                font-size: 2rem;
+            }
+
+            .celebration p {
+                font-size: 1.2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+
+            .header h1 {
+                font-size: 1.5rem;
+            }
+
+            .subject-card {
+                padding: 20px;
+            }
+
+            .subject-icon {
+                font-size: 3rem;
+            }
+
+            .subject-title {
+                font-size: 1.4rem;
+            }
+
+            .game-container {
+                padding: 20px;
+            }
+
+            .question {
+                font-size: 1.5rem;
+            }
+
+            .option-btn {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎈 小一學習樂園 🎈</h1>
+            <div class="score-board">
+                <span class="star">⭐</span>
+                <span id="totalScore">0</span> 分
+                <span class="star">⭐</span>
+            </div>
+        </div>
+
+        <div id="subjectMenu" class="subject-grid">
+            <div class="subject-card zhuyin" onclick="startGame('zhuyin')">
+                <div class="subject-icon">📖</div>
+                <div class="subject-title">注音符號</div>
+                <div class="subject-desc">學習ㄅㄆㄇㄈ</div>
+            </div>
+
+            <div class="subject-card chinese" onclick="startGame('chinese')">
+                <div class="subject-icon">🈯</div>
+                <div class="subject-title">認識國字</div>
+                <div class="subject-desc">學習簡單國字</div>
+            </div>
+
+            <div class="subject-card english" onclick="startGame('english')">
+                <div class="subject-icon">🔤</div>
+                <div class="subject-title">英文字母</div>
+                <div class="subject-desc">學習ABC</div>
+            </div>
+
+            <div class="subject-card math" onclick="startGame('math')">
+                <div class="subject-icon">🔢</div>
+                <div class="subject-title">數學運算</div>
+                <div class="subject-desc">加減法練習</div>
+            </div>
+        </div>
+
+        <div id="gameContainer" class="game-container">
+            <div class="game-header">
+                <div class="game-title" id="gameTitle"></div>
+                <button class="back-btn" onclick="backToMenu()">返回選單</button>
+            </div>
+            <div class="progress" id="progress"></div>
+            <div class="question-container">
+                <div class="question" id="question"></div>
+                <div class="options" id="options"></div>
+                <div class="feedback" id="feedback"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="overlay" id="overlay"></div>
+    <div class="celebration" id="celebration">
+        <h2>🎉 恭喜你！🎉</h2>
+        <p id="celebrationText"></p>
+        <button class="continue-btn" onclick="continuePlaying()">繼續玩</button>
+    </div>
+
+    <script>
+        // 遊戲狀態
+        let currentSubject = '';
+        let currentQuestions = [];
+        let currentQuestionIndex = 0;
+        let totalScore = parseInt(localStorage.getItem('totalScore')) || 0;
+        let subjectScore = 0;
+
+        // 更新總分
+        document.getElementById('totalScore').textContent = totalScore;
+
+        // 題庫
+        const questionBank = {
+            zhuyin: [
+                {
+                    question: '「ㄅ」的發音是？',
+                    options: ['ㄆㄛ', 'ㄅㄛ', 'ㄇㄛ', 'ㄈㄛ'],
+                    correct: 1
+                },
+                {
+                    question: '「媽媽」的注音是？',
+                    options: ['ㄇㄚ ㄇㄚ', 'ㄅㄚ ㄅㄚ', 'ㄆㄚ ㄆㄚ', 'ㄉㄚ ㄉㄚ'],
+                    correct: 0
+                },
+                {
+                    question: '「ㄉ」的發音是？',
+                    options: ['ㄊㄜ', 'ㄋㄜ', 'ㄌㄜ', 'ㄉㄜ'],
+                    correct: 3
+                },
+                {
+                    question: '「爸爸」的注音是？',
+                    options: ['ㄇㄚ ㄇㄚ', 'ㄅㄚ ㄅㄚ', 'ㄉㄚ ㄉㄚ', 'ㄊㄚ ㄊㄚ'],
+                    correct: 1
+                },
+                {
+                    question: '「一」的注音是？',
+                    options: ['ㄧ', 'ㄨ', 'ㄩ', 'ㄦ'],
+                    correct: 0
+                },
+                {
+                    question: '「水」的注音是？',
+                    options: ['ㄕㄨㄟˇ', 'ㄕㄨㄟˊ', 'ㄕㄨㄟˋ', 'ㄕㄨㄟ'],
+                    correct: 0
+                },
+                {
+                    question: '「天」的注音是？',
+                    options: ['ㄊㄧㄢ', 'ㄉㄧㄢ', 'ㄊㄧㄢˊ', 'ㄉㄧㄢˊ'],
+                    correct: 0
+                },
+                {
+                    question: '「上」的注音是？',
+                    options: ['ㄕㄤ', 'ㄕㄤˋ', 'ㄕㄤˇ', 'ㄕㄤˊ'],
+                    correct: 1
+                }
+            ],
+            chinese: [
+                {
+                    question: '這是什麼字？「一」',
+                    options: ['二', '三', '一', '十'],
+                    correct: 2
+                },
+                {
+                    question: '「大」的相反詞是？',
+                    options: ['小', '多', '高', '長'],
+                    correct: 0
+                },
+                {
+                    question: '「日」這個字的意思是？',
+                    options: ['月亮', '星星', '太陽', '雲'],
+                    correct: 2
+                },
+                {
+                    question: '「山」有幾畫？',
+                    options: ['2畫', '3畫', '4畫', '5畫'],
+                    correct: 1
+                },
+                {
+                    question: '「木」的部首是？',
+                    options: ['水部', '木部', '火部', '土部'],
+                    correct: 1
+                },
+                {
+                    question: '「口」可以組成哪個字？',
+                    options: ['日', '田', '吃', '目'],
+                    correct: 2
+                },
+                {
+                    question: '「人」有幾畫？',
+                    options: ['1畫', '2畫', '3畫', '4畫'],
+                    correct: 1
+                },
+                {
+                    question: '「上」的相反詞是？',
+                    options: ['下', '左', '右', '中'],
+                    correct: 0
+                }
+            ],
+            english: [
+                {
+                    question: 'What letter comes after A?',
+                    options: ['C', 'B', 'D', 'E'],
+                    correct: 1
+                },
+                {
+                    question: 'Apple starts with which letter?',
+                    options: ['B', 'A', 'C', 'D'],
+                    correct: 1
+                },
+                {
+                    question: 'How many letters in "cat"?',
+                    options: ['2', '3', '4', '5'],
+                    correct: 1
+                },
+                {
+                    question: 'Which is a vowel?',
+                    options: ['B', 'C', 'E', 'D'],
+                    correct: 2
+                },
+                {
+                    question: 'Dog 的中文是？',
+                    options: ['貓', '狗', '鳥', '魚'],
+                    correct: 1
+                },
+                {
+                    question: 'What letter comes before Z?',
+                    options: ['X', 'W', 'Y', 'V'],
+                    correct: 2
+                },
+                {
+                    question: '"Book" 的中文是？',
+                    options: ['書', '筆', '桌子', '椅子'],
+                    correct: 0
+                },
+                {
+                    question: 'How do you spell "我"?',
+                    options: ['Me', 'You', 'I', 'We'],
+                    correct: 2
+                }
+            ],
+            math: [
+                {
+                    question: '1 + 1 = ?',
+                    options: ['1', '2', '3', '4'],
+                    correct: 1
+                },
+                {
+                    question: '3 + 2 = ?',
+                    options: ['4', '5', '6', '7'],
+                    correct: 1
+                },
+                {
+                    question: '5 - 2 = ?',
+                    options: ['2', '3', '4', '5'],
+                    correct: 1
+                },
+                {
+                    question: '4 + 4 = ?',
+                    options: ['6', '7', '8', '9'],
+                    correct: 2
+                },
+                {
+                    question: '10 - 3 = ?',
+                    options: ['6', '7', '8', '9'],
+                    correct: 1
+                },
+                {
+                    question: '2 + 2 + 2 = ?',
+                    options: ['4', '5', '6', '7'],
+                    correct: 2
+                },
+                {
+                    question: '8 - 5 = ?',
+                    options: ['2', '3', '4', '5'],
+                    correct: 1
+                },
+                {
+                    question: '6 + 3 = ?',
+                    options: ['7', '8', '9', '10'],
+                    correct: 2
+                }
+            ]
+        };
+
+        const subjectTitles = {
+            zhuyin: '📖 注音符號',
+            chinese: '🈯 認識國字',
+            english: '🔤 英文字母',
+            math: '🔢 數學運算'
+        };
+
+        function startGame(subject) {
+            currentSubject = subject;
+            currentQuestions = shuffleArray([...questionBank[subject]]).slice(0, 5);
+            currentQuestionIndex = 0;
+            subjectScore = 0;
+
+            document.getElementById('subjectMenu').style.display = 'none';
+            document.getElementById('gameContainer').classList.add('active');
+            document.getElementById('gameTitle').textContent = subjectTitles[subject];
+
+            showQuestion();
+        }
+
+        function showQuestion() {
+            if (currentQuestionIndex >= currentQuestions.length) {
+                showCelebration();
+                return;
+            }
+
+            const question = currentQuestions[currentQuestionIndex];
+            document.getElementById('progress').textContent =
+                `第 ${currentQuestionIndex + 1} 題 / 共 ${currentQuestions.length} 題`;
+            document.getElementById('question').textContent = question.question;
+            document.getElementById('feedback').textContent = '';
+            document.getElementById('feedback').className = 'feedback';
+
+            const optionsContainer = document.getElementById('options');
+            optionsContainer.innerHTML = '';
+
+            question.options.forEach((option, index) => {
+                const button = document.createElement('button');
+                button.className = 'option-btn';
+                button.textContent = option;
+                button.onclick = () => checkAnswer(index);
+                optionsContainer.appendChild(button);
+            });
+        }
+
+        function checkAnswer(selectedIndex) {
+            const question = currentQuestions[currentQuestionIndex];
+            const buttons = document.querySelectorAll('.option-btn');
+            const feedback = document.getElementById('feedback');
+
+            buttons.forEach(btn => btn.disabled = true);
+
+            if (selectedIndex === question.correct) {
+                buttons[selectedIndex].classList.add('correct');
+                feedback.textContent = '🎉 答對了！太棒了！';
+                feedback.className = 'feedback correct';
+                subjectScore += 20;
+                totalScore += 20;
+                updateTotalScore();
+                playSound('correct');
+            } else {
+                buttons[selectedIndex].classList.add('wrong');
+                buttons[question.correct].classList.add('correct');
+                feedback.textContent = '😊 再試試看！正確答案是：' + question.options[question.correct];
+                feedback.className = 'feedback wrong';
+                playSound('wrong');
+            }
+
+            setTimeout(() => {
+                currentQuestionIndex++;
+                showQuestion();
+            }, 2500);
+        }
+
+        function showCelebration() {
+            document.getElementById('overlay').classList.add('show');
+            document.getElementById('celebration').classList.add('show');
+            document.getElementById('celebrationText').textContent =
+                `你在${subjectTitles[currentSubject]}中獲得了 ${subjectScore} 分！`;
+        }
+
+        function continuePlaying() {
+            document.getElementById('overlay').classList.remove('show');
+            document.getElementById('celebration').classList.remove('show');
+            backToMenu();
+        }
+
+        function backToMenu() {
+            document.getElementById('gameContainer').classList.remove('active');
+            document.getElementById('subjectMenu').style.display = 'grid';
+        }
+
+        function updateTotalScore() {
+            document.getElementById('totalScore').textContent = totalScore;
+            localStorage.setItem('totalScore', totalScore);
+        }
+
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        function playSound(type) {
+            // 簡單的音效提示（使用Web Audio API可以創建更好的音效）
+            const audio = new AudioContext();
+            const oscillator = audio.createOscillator();
+            const gainNode = audio.createGain();
+
+            oscillator.connect(gainNode);
+            gainNode.connect(audio.destination);
+
+            if (type === 'correct') {
+                oscillator.frequency.value = 523.25; // C5
+                oscillator.type = 'sine';
+            } else {
+                oscillator.frequency.value = 246.94; // B3
+                oscillator.type = 'triangle';
+            }
+
+            gainNode.gain.setValueAtTime(0.3, audio.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audio.currentTime + 0.5);
+
+            oscillator.start(audio.currentTime);
+            oscillator.stop(audio.currentTime + 0.5);
+        }
+    </script>
+</body>
+</html>
